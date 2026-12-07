@@ -155,3 +155,12 @@ ul.iziskvaniya .obratna { color: var(--greshka); font-size: .9rem; margin: 4px 0
 .tablica-plan { width: 100%; border-collapse: collapse; font-size: .95rem; }
 .tablica-plan th, .tablica-plan td { border-bottom: 1px solid var(--granitsa); padding: 6px 8px; text-align: left; vertical-align: top; }
 video.video-urok { width: 100%; max-width: 820px; border-radius: 10px; background: #000; display: block; margin: 8px 0; }
+
+/* Видео и материали от учителя */
+#materiali h2 + p { margin-top: 4px; }
+#materiali h2:not(:first-of-type) { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--granitsa); }
+.malak { color: var(--vtorichen); font-size: .9rem; }
+img.infografika { display: block; width: 100%; max-width: 560px; border-radius: 10px; border: 1px solid var(--granitsa); }
+.slaidove { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; max-width: 900px; }
+.slaidove img { display: block; width: 100%; border-radius: 6px; border: 1px solid var(--granitsa); }
+.slaidove a:hover img { outline: 3px solid var(--akcent); }
