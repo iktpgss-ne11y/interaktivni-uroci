@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Анимация с @keyframes: квадратчета</title>
+<style>
+/* ============================================================
+   Работен файл: Урок 18 „Трансформации, преходи и анимация“
+   Всяко квадратче има своя анимация, описана с @keyframes.
+   Посочете квадратче с мишката, за да спре.
+   ============================================================ */
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+  margin: 20px;
+}
+
+h1 {
+  font-size: 24px;
+}
+
+/* Мрежа от „сцени“: във всяка сцена се движи по едно квадратче */
+.stseni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.stsena {
+  width: 260px;
+  height: 260px;
+  background-color: white;
+  border: 2px solid #bdbdbd;
+  position: relative;   /* квадратчето се движи вътре в сцената */
+  overflow: hidden;
+}
+
+.stsena p {
+  margin: 0;
+  padding: 6px 8px;
+  font-size: 14px;
+  background-color: #eeeeee;
+}
+
+/* Общ вид на всички квадратчета */
+.kvadrat {
+  width: 50px;
+  height: 50px;
+  background-color: #e53935;
+  position: absolute;
+  top: 40px;
+  left: 10px;
+}
+
+/* Посочете квадратчето с мишката, за да спре */
+.kvadrat:hover {
+  animation-play-state: paused;
+}
+
+
+/* ---------- 1. Падане по Y (отгоре надолу) ---------- */
+@keyframes padane-y {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(150px); }
+}
+.k1 {
+  left: 100px;
+  animation: padane-y 2s infinite;
+}
+
+
+/* ---------- 2. Движение по X (отляво надясно) ---------- */
+@keyframes dvizhenie-x {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(190px); }
+}
+.k2 {
+  top: 110px;
+  background-color: #1e88e5;
+  animation: dvizhenie-x 2s infinite;
+}
+
+
+/* ---------- 3. Движение по X напред и назад ---------- */
+/* alternate = всеки втори път анимацията върви наобратно */
+.k3 {
+  top: 110px;
+  background-color: #43a047;
+  animation: dvizhenie-x 2s ease-in-out infinite alternate;
+}
+
+
+/* ---------- 4. Завъртане на място ---------- */
+@keyframes zavartane {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.k4 {
+  top: 110px;
+  left: 105px;
+  background-color: #8e24aa;
+  animation: zavartane 2s linear infinite;
+}
+
+
+/* ---------- 5. Падане по диагонал (горе вляво -> долу вдясно) ---------- */
+@keyframes diagonal {
+  0%   { transform: translate(0, 0); }
+  100% { transform: translate(190px, 150px); }
+}
+.k5 {
+  background-color: #fb8c00;
+  animation: diagonal 2s infinite;
+}
+
+
+/* ---------- 6. Завъртане и падане по диагонал ---------- */
+/* Две трансформации в едно свойство: първо преместване, после завъртане */
+@keyframes zavartane-diagonal {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(190px, 150px) rotate(360deg); }
+}
+.k6 {
+  background-color: #00897b;
+  animation: zavartane-diagonal 2s infinite;
+}
+
+
+/* ---------- 7. Падане с цвят в три стъпки (като в учебника) ---------- */
+/* Тук се движим с top и left. Затова квадратчето трябва да има position (тук absolute). */
+@keyframes tsvyat-diagonal {
+  0%   { background-color: red;    left: 10px;  top: 40px;  }
+  50%  { background-color: blue;   left: 100px; top: 120px; }
+  100% { background-color: yellow; left: 190px; top: 190px; }
+}
+.k7 {
+  animation: tsvyat-diagonal 2s infinite;
+}
+
+
+/* ---------- 8. Падане и отскачане ---------- */
+@keyframes otskachane {
+  0%   { transform: translateY(0); }
+  60%  { transform: translateY(150px); }
+  75%  { transform: translateY(110px); }
+  90%  { transform: translateY(150px); }
+  100% { transform: translateY(150px); }
+}
+.k8 {
+  left: 100px;
+  background-color: #3949ab;
+  animation: otskachane 2s ease-in infinite;
+}
+
+
+/* ---------- 9. Смаляване, уголемяване и изчезване ---------- */
+@keyframes puls {
+  0%   { transform: scale(1);   opacity: 1; }
+  50%  { transform: scale(2);   opacity: 0.3; }
+  100% { transform: scale(1);   opacity: 1; }
+}
+.k9 {
+  top: 105px;
+  left: 105px;
+  background-color: #d81b60;
+  animation: puls 2s infinite;
+}
+</style>
+</head>
+<body>
+
+<h1>Анимация с @keyframes: квадратчета</h1>
+<p>Посочете квадратче с мишката, за да спре. Променете числата в CSS и вижте какво става.</p>
+
+<div class="stseni">
+  <div class="stsena"><p>1. Падане по Y</p><div class="kvadrat k1"></div></div>
+  <div class="stsena"><p>2. Движение по X</p><div class="kvadrat k2"></div></div>
+  <div class="stsena"><p>3. По X напред и назад</p><div class="kvadrat k3"></div></div>
+  <div class="stsena"><p>4. Завъртане на място</p><div class="kvadrat k4"></div></div>
+  <div class="stsena"><p>5. Падане по диагонал</p><div class="kvadrat k5"></div></div>
+  <div class="stsena"><p>6. Завъртане и падане по диагонал</p><div class="kvadrat k6"></div></div>
+  <div class="stsena"><p>7. Диагонал и смяна на цвета (top и left)</p><div class="kvadrat k7"></div></div>
+  <div class="stsena"><p>8. Падане и отскачане</p><div class="kvadrat k8"></div></div>
+  <div class="stsena"><p>9. Пулсиране и прозрачност</p><div class="kvadrat k9"></div></div>
+</div>
+
+<h2>Задачи</h2>
+<ol>
+  <li>Направете квадратче 1 да пада два пъти по-бавно.</li>
+  <li>Направете квадратче 2 да се движи отдясно наляво.</li>
+  <li>Завъртете квадратче 4 обратно на часовниковата стрелка.</li>
+  <li>Направете квадратче 5 да пада по другия диагонал: от горе вдясно към долу вляво.</li>
+  <li>Добавете на квадратче 7 четвърта стъпка на 75% със зелен цвят.</li>
+  <li>Направете своя анимация: квадратче, което обикаля сцената по четирите ъгъла.</li>
+</ol>
+
+</body>
+</html>
