@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Трансформации, преходи и анимация</title>
+  <link rel="stylesheet" href="../obshto/ucheben.css">
+</head>
+<body>
+
+<header class="glaven">
+  <a href="../index.html">← Всички уроци</a>
+  <p class="etiket">Модул 6. CSS ефекти и анимация · Урок 18</p>
+  <h1>Трансформации, преходи и анимация</h1>
+  <p class="podzaglavie">Ще научите как да завъртите, уголемите, преместите и изкривите елемент със CSS, как промяната да стане плавно при посочване с мишката и как елемент да се движи сам с <code data-izgovor="ет кийфреймс">@keyframes</code>.</p>
+  <p class="podzaglavie">Време: около 40 минути.</p>
+</header>
+
+<main>
+  <section class="karta" id="govoresht">
+    <span class="etiket">1. Видеообяснение</span>
+    <h2>Картата оживява</h2>
+    <video class="video-urok" controls preload="metadata" src="../video/18-transformatsii-i-animatsiya.mp4"></video>
+    <p>Видеото има глас и субтитри. Под него е същото обяснение, но интерактивно: можете да спрете и да промените кода сами.</p>
+    <p>Натиснете Пусни. Кодът ще се пише сам, а гласът ще обяснява. Можете да спрете по всяко време, да промените кода и да видите какво става.</p>
+    <div class="plejar" id="plejar">
+    <div class="redaktor" id="r-govoresht" data-bez-pamet>
+      <div>
+        <div class="eticheta">Код</div>
+        <textarea spellcheck="false" aria-label="Код">&lt;style&gt;
+.karta {
+  width: 160px;
+  padding: 16px;
+  margin: 40px;
+  background-color: #ffca28;
+  font-family: Arial, sans-serif;
+}
+&lt;/style&gt;
+&lt;div class=&quot;karta&quot;&gt;Здравей, CSS!&lt;/div&gt;</textarea>
+      </div>
+      <div>
+        <div class="eticheta">Резултат</div>
+        <iframe title="Резултат"></iframe>
+      </div>
+    </div>
+      <div class="subtitri" aria-live="polite"></div>
+      <div class="upravlenie">
+        <button type="button" class="nazad vtori" aria-label="Предишна сцена">⏮ Назад</button>
+        <button type="button" class="pusni">▶ Пусни</button>
+        <button type="button" class="napred vtori" aria-label="Следваща сцена">Напред ⏭</button>
+        <label>Скорост на гласа
+          <select class="izbor-skorost">
+            <option value="0.8">бавно</option>
+            <option value="0.95">нормално</option>
+            <option value="1.1">бързо</option>
+          </select>
+        </label>
+        <span class="nomer-scena"></span>
+      </div>
+      <div class="lenta-kutiya"><div class="lenta"></div></div>
+    </div>
+    <p>Гласът работи най-добре в Microsoft Edge, където има български глас. В другите браузъри урокът върви със субтитри.</p>
+  </section>
+  <section class="karta" id="obyasnenie">
+    <span class="etiket">2. Обяснение</span>
+    <div class="cheti">
+      <button type="button" class="vtori" data-cheti="obyasnenie">▶ Чети на глас</button>
+      <button type="button" class="vtori" data-spri>■ Спри</button>
+      <span class="suvet-glas"></span>
+    </div>
+    <h2>Трансформации, преходи и анимация</h2>
+    <h3>Четирите трансформации</h3>
+    <p>Свойството <code data-izgovor="трансформ">transform</code> променя как изглежда елементът, без да пипа HTML. Стойността е функция със скоби.</p>
+    <pre class="primer"><code>transform: rotate(15deg);       /* завърта на 15 градуса */
+transform: scale(1.5);         /* 1,5 пъти по-голям */
+transform: translate(30px, 10px); /* 30px надясно, 10px надолу */
+transform: skew(10deg);        /* изкривява */</code></pre>
+    <p><code data-izgovor="ротейт">rotate</code> завърта. Ъгълът е в градуси, <code data-izgovor="дег">deg</code>. Положителен ъгъл е по часовниковата стрелка.</p>
+    <p><code data-izgovor="скейл">scale</code> променя размера. Единица е нормалният размер. <code data-izgovor="скейл екс">scaleX</code> променя само широчината, а <code data-izgovor="скейл уай">scaleY</code> само височината.</p>
+    <p><code data-izgovor="транслейт">translate</code> премества. <code data-izgovor="транслейт екс">translateX</code> е по хоризонталата: плюс е надясно. <code data-izgovor="транслейт уай">translateY</code> е по вертикалата: плюс е надолу, минус е нагоре.</p>
+    <p><code data-izgovor="скю">skew</code> изкривява кутията като успоредник. <code data-izgovor="скю екс">skewX</code> и <code data-izgovor="скю уай">skewY</code> изкривяват само по една ос.</p>
+    <p>Трансформираният елемент не бута съседите си. Те остават на мястото си, все едно нищо не е станало. Ако трансформираните елементи се застъпват, кой е отгоре се решава със <code data-izgovor="зед индекс">z-index</code>.</p>
+    <h3>Няколко трансформации наведнъж</h3>
+    <p>Всички трансформации се пишат в едно свойство, с интервал между тях. Ако в едно правило има два реда с <code data-izgovor="трансформ">transform</code>, вторият заменя първия.</p>
+    <pre class="primer"><code>/* Грешно: важи само rotate */
+transform: scale(2);
+transform: rotate(15deg);
+
+/* Вярно */
+transform: scale(2) rotate(15deg);</code></pre>
+    <h3>Плавна промяна: преход</h3>
+    <p>Псевдокласът <code data-izgovor="ховър">:hover</code> важи, докато мишката е върху елемента, а <code data-izgovor="актив">:active</code> докато бутонът на мишката е натиснат. Без преход промяната е рязка. Свойството <code data-izgovor="транзишън">transition</code> я прави плавна.</p>
+    <pre class="primer"><code>.karta { transition: transform 0.5s; }
+.karta:hover { transform: scale(1.2); }</code></pre>
+    <p>Преходът се пише на самия елемент, не в <code data-izgovor="ховър">:hover</code>. Така е плавно и на отиване, и на връщане. Можете да зададете и темпо, например <code data-izgovor="ийз ин аут">ease-in-out</code>, и закъснение: <code data-izgovor="транзишън трансформ, нула цяло и пет секунди, ийз ин аут, нула цяло и две секунди">transition: transform 0.5s ease-in-out 0.2s</code>.</p>
+    <h3>Анимация с @keyframes</h3>
+    <p>Преходът става само при действие на потребителя. Анимацията тръгва сама. Тя има две части. Първо с <code data-izgovor="ет кийфреймс">@keyframes</code> и име описваме стъпките в проценти от времето. После на елемента пишем <code data-izgovor="анимейшън">animation</code> с това име и продължителност.</p>
+    <pre class="primer"><code>@keyframes smyana {
+  0%   { background-color: red; }
+  50%  { background-color: blue; }
+  100% { background-color: yellow; }
+}
+.kutiya { animation: smyana 2s infinite; }</code></pre>
+    <p>Вместо <code data-izgovor="нула процента">0%</code> и <code data-izgovor="сто процента">100%</code> може да пишете <code data-izgovor="фром">from</code> и <code data-izgovor="ту">to</code>. В стъпките можете да сменяте цвят, прозрачност с <code data-izgovor="опасити">opacity</code>, размер и трансформации.</p>
+    <p>Частите на <code data-izgovor="анимейшън">animation</code> могат да се пишат и поотделно: <code data-izgovor="анимейшън нейм">animation-name</code> е името, <code data-izgovor="анимейшън дюрейшън">animation-duration</code> е времето, <code data-izgovor="анимейшън итерейшън каунт">animation-iteration-count</code> е колко пъти да се повтори, а <code data-izgovor="инфинит">infinite</code> е безкрайно. <code data-izgovor="анимейшън дилей">animation-delay</code> отлага началото.</p>
+    <p>За движение по страницата е най-лесно да анимирате <code data-izgovor="трансформ транслейт">transform: translate</code>. Ако анимирате <code data-izgovor="топ">top</code> и <code data-izgovor="лефт">left</code>, елементът трябва да има <code data-izgovor="позишън релатив">position: relative</code> или <code data-izgovor="абсолют">absolute</code>, иначе няма да мръдне.</p>
+    <h3>Съвет към дизайнера</h3>
+    <p>В по-стари книги ще видите и редове с <code data-izgovor="уебкит">-webkit-</code> или <code data-izgovor="ем ес">-ms-</code> отпред. Те бяха нужни за старите браузъри. Днес всички браузъри разбират <code data-izgovor="трансформ">transform</code>, <code data-izgovor="транзишън">transition</code> и <code data-izgovor="анимейшън">animation</code> без тях.</p>
+    <p>Ползвайте анимацията пестеливо. Едно малко движение привлича вниманието към важното. Много движещи се неща едновременно уморяват и пречат на четенето.</p>
+  </section>
+  <section class="karta" id="primer">
+    <span class="etiket">3. Пример на живо</span>
+    <h2>Опитайте сами</h2>
+    <p>Посочете картата с мишката, после натиснете и задръжте бутона на мишката върху нея. Сменете числата: опитайте <code data-izgovor="ротейт сто и осемдесет градуса">rotate(180deg)</code>, <code data-izgovor="скейл нула цяло и пет">scale(0.5)</code> или <code data-izgovor="транслейт сто пиксела, нула">translate(100px, 0)</code>. Сменете и времето на прехода.</p>
+    <div class="redaktor" id="r-primer">
+      <div>
+        <div class="eticheta">Код</div>
+        <textarea spellcheck="false" aria-label="Код">&lt;style&gt;
+.karta {
+  width: 160px;
+  padding: 16px;
+  margin: 40px;
+  background-color: #ffca28;
+  font-family: Arial, sans-serif;
+  transition: transform 0.5s;
+}
+.karta:hover {
+  transform: rotate(10deg) scale(1.2);
+}
+.karta:active {
+  transform: skew(20deg);
+}
+&lt;/style&gt;
+&lt;div class=&quot;karta&quot;&gt;Здравей, CSS!&lt;/div&gt;</textarea>
+      </div>
+      <div>
+        <div class="eticheta">Резултат</div>
+        <iframe title="Резултат"></iframe>
+      </div>
+    </div>
+    <div class="butoni"><button type="button" class="vtori" data-nulirai="r-primer">Върни началния код</button></div>
+  </section>
+  <section class="karta" id="predizvikatelstvo">
+    <span class="etiket">4. Предизвикателство</span>
+    <div class="cheti">
+      <button type="button" class="vtori" data-cheti="predizvikatelstvo">▶ Чети задачата</button>
+      <button type="button" class="vtori" data-spri>■ Спри</button>
+      <span class="suvet-glas"></span>
+    </div>
+    <h2>Оживена галерия</h2>
+    <p>Имате галерия с три снимки. Направете така, че снимките да реагират на мишката, а заглавието да се появява с анимация. Изпълнявайте стъпките една по една. След всяка стъпка натиснете Провери.</p>
+    <ol class="stapki" id="stapki">
+      <li>На <code data-izgovor="точка снимка">.snimka</code> добавете преход за <code data-izgovor="трансформ">transform</code>, който трае нула цяло и три секунди.
+        <p class="podskazka">Подсказка: в правилото <code data-izgovor="точка снимка">.snimka</code> добавете <code data-izgovor="транзишън трансформ нула цяло и три секунди">transition: transform 0.3s;</code>.</p></li>
+      <li>При посочване с мишката снимката да става с десет процента по-голяма и да се завърта на три градуса.
+        <p class="podskazka">Подсказка: ново правило <code data-izgovor="точка снимка ховър, трансформ скейл едно цяло и едно, ротейт три градуса">.snimka:hover { transform: scale(1.1) rotate(3deg); }</code>.</p></li>
+      <li>Докато бутонът на мишката е натиснат върху снимка, тя да се изкривява на пет градуса.
+        <p class="podskazka">Подсказка: <code data-izgovor="точка снимка актив, трансформ скю пет градуса">.snimka:active { transform: skew(5deg); }</code>.</p></li>
+      <li>Направете анимация с име <code data-izgovor="поява">poyava</code>: от напълно прозрачно и двадесет пиксела по-нагоре до нормално. Пуснете я на <code data-izgovor="ейч едно">h1</code> за една секунда.
+        <p class="podskazka">Подсказка: <code data-izgovor="ет кийфреймс поява, от опасити нула и транслейт уай минус двадесет, до опасити едно">@keyframes poyava { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }</code> и <code data-izgovor="ейч едно, анимейшън поява една секунда">h1 { animation: poyava 1s; }</code>.</p></li>
+      <li>Нека етикетът <code data-izgovor="точка ново">.novo</code> пулсира безкрайно: анимация <code data-izgovor="пулс">puls</code> за една цяло и пет секунди, която го уголемява един цяло и два пъти по средата. Дайте му и <code data-izgovor="дисплей инлайн блок">display: inline-block</code>, защото трансформациите не работят на обикновен текстов елемент.
+        <p class="podskazka">Подсказка: <code data-izgovor="ет кийфреймс пулс, нула процента скейл едно, петдесет процента скейл едно цяло и две, сто процента скейл едно">@keyframes puls { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }</code> и в <code data-izgovor="точка ново">.novo</code>: <code data-izgovor="дисплей инлайн блок, анимейшън пулс едно цяло и пет секунди инфинит">display: inline-block; animation: puls 1.5s infinite;</code>.</p></li>
+    </ol>
+    <div class="redaktor" id="r-zadacha">
+      <div>
+        <div class="eticheta">Вашият код</div>
+        <textarea spellcheck="false" aria-label="Вашият код">&lt;style&gt;
+body { font-family: Arial, sans-serif; }
+.galeriya { display: flex; gap: 20px; padding: 20px; }
+.snimka { width: 120px; padding: 8px; background-color: white; border: 1px solid #bdbdbd; }
+.snimka img { max-width: 100%; }
+.novo { background-color: #e53935; color: white; padding: 2px 8px; }
+&lt;/style&gt;
+&lt;h1&gt;Галерия &lt;span class=&quot;novo&quot;&gt;ново&lt;/span&gt;&lt;/h1&gt;
+&lt;div class=&quot;galeriya&quot;&gt;
+  &lt;div class=&quot;snimka&quot;&gt;&lt;img src=&quot;snimki/planina.svg&quot; alt=&quot;Планина&quot;&gt;&lt;p&gt;Планина&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;snimka&quot;&gt;&lt;img src=&quot;snimki/kotka.svg&quot; alt=&quot;Котка&quot;&gt;&lt;p&gt;Котка&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;snimka&quot;&gt;&lt;img src=&quot;snimki/kniga.svg&quot; alt=&quot;Книга&quot;&gt;&lt;p&gt;Книга&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;</textarea>
+      </div>
+      <div>
+        <div class="eticheta">Резултат</div>
+        <iframe title="Резултат"></iframe>
+      </div>
+    </div>
+    <div class="butoni">
+      <button type="button" id="proveri">Провери</button>
+      <button type="button" class="vtori" id="podskazka">Покажи подсказка</button>
+      <button type="button" class="vtori" id="otnachalo">Започни отначало</button>
+    </div>
+    <p class="saobshtenie" id="saobshtenie" role="status" aria-live="polite"></p>
+  </section>
+  <section class="karta" id="test">
+    <span class="etiket">5. Проверка на знанията</span>
+    <div class="cheti">
+      <button type="button" class="vtori" data-cheti="test">▶ Чети въпросите</button>
+      <button type="button" class="vtori" data-spri>■ Спри</button>
+      <span class="suvet-glas"></span>
+    </div>
+    <h2>Бързи въпроси</h2>
+    <div class="vapros" data-veren="a" data-obyasnenie="Положителен ъгъл в deg е по часовниковата стрелка.">
+      <fieldset>
+        <legend>1. Кой ред завърта елемент на четиридесет и пет градуса по часовниковата стрелка?</legend>
+        <label><input type="radio" name="v1" value="a"> <code data-izgovor="трансформ ротейт четиридесет и пет градуса">transform: rotate(45deg)</code></label>
+        <label><input type="radio" name="v1" value="b"> <code data-izgovor="трансформ ротейт минус четиридесет и пет градуса">transform: rotate(-45deg)</code></label>
+        <label><input type="radio" name="v1" value="c"> <code data-izgovor="ротейт четиридесет и пет пиксела">rotate: 45px</code></label>
+      </fieldset>
+      <p class="obratna"></p>
+    </div>
+    <div class="vapros" data-veren="b" data-obyasnenie="Първото число е по хоризонталата, плюс е надясно. Второто е по вертикалата, минус е нагоре.">
+      <fieldset>
+        <legend>2. Накъде мести елемента <code data-izgovor="транслейт тридесет пиксела, минус десет">translate(30px, -10px)</code>?</legend>
+        <label><input type="radio" name="v2" value="a"> 30 пиксела наляво и 10 надолу.</label>
+        <label><input type="radio" name="v2" value="b"> 30 пиксела надясно и 10 нагоре.</label>
+        <label><input type="radio" name="v2" value="c"> 30 пиксела надолу и 10 наляво.</label>
+      </fieldset>
+      <p class="obratna"></p>
+    </div>
+    <div class="vapros" data-veren="b" data-obyasnenie="Трансформациите се пишат в едно свойство: transform: scale(2) rotate(10deg).">
+      <fieldset>
+        <legend>3. В правило има <code data-izgovor="трансформ скейл две">transform: scale(2);</code> и на следващия ред <code data-izgovor="трансформ ротейт десет градуса">transform: rotate(10deg);</code>. Какво става?</legend>
+        <label><input type="radio" name="v3" value="a"> Елементът и се уголемява, и се завърта.</label>
+        <label><input type="radio" name="v3" value="b"> Важи само завъртането, защото второто свойство заменя първото.</label>
+        <label><input type="radio" name="v3" value="c"> Нищо не става.</label>
+      </fieldset>
+      <p class="obratna"></p>
+    </div>
+    <div class="vapros" data-veren="a" data-obyasnenie="transition прави плавна промяната между двете състояния.">
+      <fieldset>
+        <legend>4. Какво трябва да добавите, за да стане промяната при <code data-izgovor="ховър">:hover</code> плавна?</legend>
+        <label><input type="radio" name="v4" value="a"> <code data-izgovor="транзишън">transition</code> на самия елемент.</label>
+        <label><input type="radio" name="v4" value="b"> <code data-izgovor="анимейшън">animation</code> в :hover.</label>
+        <label><input type="radio" name="v4" value="c"> <code data-izgovor="ет кийфреймс">@keyframes</code> без име.</label>
+      </fieldset>
+      <p class="obratna"></p>
+    </div>
+    <div class="vapros" data-veren="a" data-obyasnenie="@keyframes описва стъпките, animation ги пуска на елемента.">
+      <fieldset>
+        <legend>5. С какво се описват стъпките на анимация, която тръгва сама?</legend>
+        <label><input type="radio" name="v5" value="a"> С <code data-izgovor="ет кийфреймс">@keyframes</code> и проценти или from и to.</label>
+        <label><input type="radio" name="v5" value="b"> Със <code data-izgovor="актив">:active</code>.</label>
+        <label><input type="radio" name="v5" value="c"> Със <code data-izgovor="зед индекс">z-index</code>.</label>
+      </fieldset>
+      <p class="obratna"></p>
+    </div>
+    <div class="butoni"><button type="button" class="proveri-testa">Провери отговорите</button></div>
+    <p class="rezultat" role="status" aria-live="polite"></p>
+  </section>
+  <section class="karta" id="sledvashto">
+    <span class="etiket">6. Самостоятелна подготовка</span>
+    <h2>Упражнявайте се, докато стане лесно</h2>
+    <p><a href="../trenirovki/06-efekti.html">Тренировка: CSS ефекти и анимация</a></p>
+    <p>Текст на урока за приложение за четене на глас: <a href="../tekst-za-chetene/efekti-18-transformatsii-i-animatsiya.txt">efekti-18-transformatsii-i-animatsiya.txt</a>.</p>
+  </section>
+
+</main>
+
+<footer class="glaven">
+  <p>Интерактивни уроци по уеб дизайн за 12 клас. Подходът е вдъхновен от безплатния курс по HTML и CSS на Кан академия. Текстовете, примерите и задачите са оригинални.</p>
+</footer>
+<script src="../obshto/ucheben.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  Uchebnik.govoreshtUrok({ kutiya: "plejar", redaktor: "r-govoresht", nachalen: "<style>\n.karta {\n  width: 160px;\n  padding: 16px;\n  margin: 40px;\n  background-color: #ffca28;\n  font-family: Arial, sans-serif;\n}\n<\/style>\n<div class=\"karta\">Здравей, CSS!<\/div>", sceni: [{"govor": "Досега всяка кутия беше прав правоъгълник. Едно време, за да има завъртяна или наклонена кутия, дизайнерът я рисуваше в програма за графика и слагаше снимка. Днес това става само със CSS, със свойството transform.", "izgovor": "Досега всяка кутия беше прав правоъгълник. Едно време, за да има завъртяна или наклонена кутия, дизайнерът я рисуваше в програма за графика и слагаше снимка. Днес това става само със CSS, със свойството трансформ.", "kod": "<style>\n.karta {\n  width: 160px;\n  padding: 16px;\n  margin: 40px;\n  background-color: #ffca28;\n  font-family: Arial, sans-serif;\n}\n<\/style>\n<div class=\"karta\">Здравей, CSS!<\/div>", "glas": "../video/glas/urok-18-scena-01.mp3"}, {"govor": "Първо завъртаме. Пишем transform: rotate(15deg). Положителният ъгъл завърта по часовниковата стрелка, отрицателният обратно.", "izgovor": "Първо завъртаме. Пишем трансформ ротейт петнадесет градуса. Положителният ъгъл завърта по часовниковата стрелка, отрицателният обратно.", "kod": "<style>\n.karta {\n  width: 160px;\n  padding: 16px;\n  margin: 40px;\n  background-color: #ffca28;\n  font-family: Arial, sans-serif;\n  transform: rotate(15deg);\n}\n<\/style>\n<div class=\"karta\">Здравей, CSS!<\/div>", "glas": "../video/glas/urok-18-scena-02.mp3"}, {"govor": "Сега уголемяваме. scale(1.3) прави картата с тридесет процента по-голяма. Числото едно е нормалният размер, а нула цяло и пет е половината.", "izgovor": "Сега уголемяваме. скейл едно цяло и три прави картата с тридесет процента по-голяма. Числото едно е нормалният размер, а нула цяло и пет е половината.", "kod": "<style>\n.karta {\n  width: 160px;\n  padding: 16px;\n  margin: 40px;\n  background-color: #ffca28;\n  font-family: Arial, sans-serif;\n  transform: scale(1.3);\n}\n<\/style>\n<div class=\"karta\">Здравей, CSS!<\/div>", "glas": "../video/glas/urok-18-scena-03.mp3"}, {"govor": "translate мести картата. Първото число е надясно, второто е надолу. Тук картата отива четиридесет пиксела надясно и двадесет надолу. Отрицателните числа местят наляво и нагоре.", "izgovor": "транслейт мести картата. Първото число е надясно, второто е надолу. Тук картата отива четиридесет пиксела надясно и двадесет надолу. Отрицателните числа местят наляво и нагоре.", "kod": "<style>\n.karta {\n  width: 160px;\n  padding: 16px;\n  margin: 40px;\n  background-color: #ffca28;\n  font-family: Arial, sans-serif;\n  transform: translate(40px, 20px);\n}\n<\/style>\n<div class=\"karta\">Здравей, CSS!<\/div>", "glas": "../video/glas/urok-18-scena-04.mp3"}, {"govor": "skew изкривява картата. Правоъгълникът става успоредник. Текстът вътре си остава истински текст: можете да го маркирате и да го поправите в кода.", "izgovor": "скю изкривява картата. Правоъгълникът става успоредник. Текстът вътре си остава истински текст: можете да го маркирате и да го поправите в кода.", "kod": "<style>\n.karta {\n  width: 160px;\n  padding: 16px;\n  margin: 40px;\n  background-color: #ffca28;\n  font-family: Arial, sans-serif;\n  transform: skew(-15deg);\n}\n<\/style>\n<div class=\"karta\">Здравей, CSS!<\/div>", "glas": "../video/glas/urok-18-scena-05.mp3"}, {"govor": "Няколко трансформации се пишат в едно свойство, разделени с интервал. Внимание: ако напишете transform два пъти, важи само последното.", "izgovor": "Няколко трансформации се пишат в едно свойство, разделени с интервал. Внимание: ако напишете трансформ два пъти, важи само последното.", "kod": "<style>\n.karta {\n  width: 160px;\n  padding: 16px;\n  margin: 40px;\n  background-color: #ffca28;\n  font-family: Arial, sans-serif;\n  transform: rotate(-5deg) scale(1.2);\n}\n<\/style>\n<div class=\"karta\">Здравей, CSS!<\/div>", "glas": "../video/glas/urok-18-scena-06.mp3"}, {"govor": "Сега да оживим картата. Местим трансформацията в правило :hover, а на самата карта пишем transition: transform 0.5s. Посочете картата с мишката вдясно и вижте как се завърта плавно.", "izgovor": "Сега да оживим картата. Местим трансформацията в правило ховър, а на самата карта пишем транзишън трансформ нула цяло и пет секунди. Посочете картата с мишката вдясно и вижте как се завърта плавно.", "kod": "<style>\n.karta {\n  width: 160px;\n  padding: 16px;\n  margin: 40px;\n  background-color: #ffca28;\n  font-family: Arial, sans-serif;\n  transition: transform 0.5s;\n}\n.karta:hover {\n  transform: rotate(-5deg) scale(1.2);\n}\n<\/style>\n<div class=\"karta\">Здравей, CSS!<\/div>", "glas": "../video/glas/urok-18-scena-07.mp3"}, {"govor": "Последно: анимация, която тръгва сама. С @keyframes описваме стъпките: в началото нормален размер, по средата по-голям, накрая пак нормален. После я пускаме с animation: puls 2s infinite. Думата infinite значи безкрайно.", "izgovor": "Последно: анимация, която тръгва сама. С ет кийфреймс описваме стъпките: в началото нормален размер, по средата по-голям, накрая пак нормален. После я пускаме с анимейшън пулс две секунди инфинит. Думата инфинит значи безкрайно.", "kod": "<style>\n.karta {\n  width: 160px;\n  padding: 16px;\n  margin: 40px;\n  background-color: #ffca28;\n  font-family: Arial, sans-serif;\n  animation: puls 2s infinite;\n}\n@keyframes puls {\n  0% { transform: scale(1); }\n  50% { transform: scale(1.15); }\n  100% { transform: scale(1); }\n}\n<\/style>\n<div class=\"karta\">Здравей, CSS!<\/div>", "glas": "../video/glas/urok-18-scena-08.mp3"}] });
+  Uchebnik.predizvikatelstvo({
+    redaktor: "r-zadacha", spisak: "stapki", proveri: "proveri", podskazka: "podskazka",
+    otnachalo: "otnachalo", saobshtenie: "saobshtenie", kraj: "Галерията е жива! Посочете снимките, натиснете ги и презаредете, за да видите заглавието пак.",
+    proverki: [
+function (d, kod, w, P) {
+var s = d.querySelector(".snimka"); var p = P.stil(s, "transition-property"), t = P.stil(s, "transition-duration"); if (!t || t.split(",")[0].trim() === "0s") return "Снимката няма преход. Добавете transition на .snimka."; if (!/transform|all/.test(p)) return "Преходът трябва да е за transform."; if (t.split(",")[0].trim() !== "0.3s") return "Времето на прехода е " + t + ". Трябва да е 0.3s."; return true;
+},
+function (d, kod, w, P) {
+var bk = P.bezKomentari(kod); function tr(sel) { var re = new RegExp(sel.replace(/[.:]/g, "\\$&") + "\\s*\\{([^}]*)\\}"); var m = bk.match(re); if (!m) return null; var t = m[1].match(/transform\s*:\s*([^;}]*)/); return t ? t[1].trim() : ""; } var t = tr(".snimka:hover"); if (t === null) return "Не виждам правило .snimka:hover."; if (!t) return "В .snimka:hover няма transform."; if (!/scale\(\s*1\.1\s*\)/.test(t)) return "Липсва scale(1.1)."; if (!/rotate\(\s*3deg\s*\)/.test(t)) return "Липсва rotate(3deg)."; return true;
+},
+function (d, kod, w, P) {
+var bk = P.bezKomentari(kod); function tr(sel) { var re = new RegExp(sel.replace(/[.:]/g, "\\$&") + "\\s*\\{([^}]*)\\}"); var m = bk.match(re); if (!m) return null; var t = m[1].match(/transform\s*:\s*([^;}]*)/); return t ? t[1].trim() : ""; } var t = tr(".snimka:active"); if (t === null) return "Не виждам правило .snimka:active."; if (!/skew(X)?\(\s*5deg/.test(t || "")) return "В .snimka:active трябва да има transform: skew(5deg)."; return true;
+},
+function (d, kod, w, P) {
+var bk = P.bezKomentari(kod); var m = bk.match(/@keyframes\s+poyava\s*\{([\s\S]*?\})\s*\}/); if (!m) return "Не виждам @keyframes poyava."; if (!/opacity\s*:\s*0\b/.test(m[1])) return "В началото на poyava сложете opacity: 0."; if (!/translateY\(\s*-20px\s*\)/.test(m[1])) return "В началото на poyava сложете transform: translateY(-20px)."; var h = d.querySelector("h1"); if (P.stil(h, "animation-name") !== "poyava") return "Заглавието h1 няма animation с име poyava."; if (P.stil(h, "animation-duration") !== "1s") return "Анимацията на h1 трябва да трае 1s."; return true;
+},
+function (d, kod, w, P) {
+var bk = P.bezKomentari(kod); var m = bk.match(/@keyframes\s+puls\s*\{([\s\S]*?\})\s*\}/); if (!m) return "Не виждам @keyframes puls."; if (!/50%\s*\{[^}]*scale\(\s*1\.2\s*\)/.test(m[1])) return "На 50% в puls сложете transform: scale(1.2)."; var n = d.querySelector(".novo"); if (P.stil(n, "animation-name") !== "puls") return "Етикетът .novo няма animation с име puls."; if (P.stil(n, "animation-duration") !== "1.5s") return "Анимацията трябва да трае 1.5s."; if (P.stil(n, "animation-iteration-count") !== "infinite") return "Анимацията трябва да се повтаря безкрайно: infinite."; if (P.stil(n, "display") !== "inline-block") return "Дайте на .novo display: inline-block."; return true;
+}
+    ]
+  });
+  Uchebnik.proverkaNaZnaniyata("test");
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS ефекти и анимация</title>
+  <link rel="stylesheet" href="../obshto/ucheben.css">
+</head>
+<body>
+
+<header class="glaven">
+  <a href="../index.html">← Всички уроци</a>
+  <p class="etiket">Модул 6. CSS ефекти и анимация · Тренировка</p>
+  <h1>CSS ефекти и анимация</h1>
+  <p class="podzaglavie">Трансформации, преходи и анимация с @keyframes. Отговорете вярно пет пъти поред.</p>
+</header>
+
+<main>
+  <section class="karta" id="trenirovka">
+    <span class="etiket">Цел: 5 верни отговора поред</span>
+    <p class="broyach"></p>
+    <div class="tochki" aria-hidden="true"></div>
+    <p class="tekst-vapros" aria-live="polite"></p>
+    <div class="pole-otgovor"></div>
+    <p class="obratna-trenirovka saobshtenie" role="status" aria-live="polite"></p>
+    <div class="butoni">
+      <button type="button" class="proveri-otgovor">Провери</button>
+      <button type="button" class="sledvasht" hidden>Следващ въпрос</button>
+      <button type="button" class="vtori cheti-vaprosa">▶ Чети въпроса</button>
+      <button type="button" class="vtori" data-spri>■ Спри</button>
+    </div>
+  </section>
+  <section class="karta">
+    <h2>Как работи тренировката</h2>
+    <p>Въпросите идват в случаен ред. При грешка броячът започва отначало, а под въпроса има обяснение. Това не е наказание, а начин да видите кое още не е сигурно.</p>
+    <p>Ако се затруднявате, върнете се към урока: <a href="../efekti/18-transformatsii-i-animatsiya.html">Урок 18</a></p>
+  </section>
+</main>
+
+<footer class="glaven">
+  <p>Интерактивни уроци по уеб дизайн за 12 клас. Подходът е вдъхновен от безплатния курс по HTML и CSS на Кан академия. Текстовете, примерите и задачите са оригинални.</p>
+</footer>
+<script src="../obshto/ucheben.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var vaprosi = [{"id": 1, "vid": "izbor", "tekst": "Коя функция уголемява или смалява елемент?", "izgovor": "Коя функция уголемява или смалява елемент?", "obyasnenie": "scale променя размера.", "izgovorObyasnenie": "scale променя размера.", "otgovori": ["scale", "skew", "translate"], "izgovorOtgovori": ["скейл", "скю", "транслейт"], "veren": 0}, {"id": 2, "vid": "izbor", "tekst": "Коя функция изкривява правоъгълника като успоредник?", "izgovor": "Коя функция изкривява правоъгълника като успоредник?", "obyasnenie": "skew изкривява.", "izgovorObyasnenie": "skew изкривява.", "otgovori": ["skew", "rotate", "scale"], "izgovorOtgovori": ["скю", "ротейт", "скейл"], "veren": 0}, {"id": 3, "vid": "izbor", "tekst": "Какво прави scale(0.5)?", "izgovor": "Какво прави скейл нула цяло и пет?", "obyasnenie": "1 е нормалният размер, 0.5 е половината.", "izgovorObyasnenie": "1 е нормалният размер, 0.5 е половината.", "otgovori": ["Прави елемента два пъти по-малък.", "Прави елемента два пъти по-голям.", "Завърта го на половин оборот."], "izgovorOtgovori": ["Прави елемента два пъти по-малък.", "Прави елемента два пъти по-голям.", "Завърта го на половин оборот."], "veren": 0}, {"id": 4, "vid": "izbor", "tekst": "Накъде мести translateY(-50px)?", "izgovor": "Накъде мести транслейт уай минус петдесет пиксела?", "obyasnenie": "Y е вертикалата. Минус е нагоре.", "izgovorObyasnenie": "Y е вертикалата. Минус е нагоре.", "otgovori": ["Нагоре.", "Надолу.", "Наляво."], "izgovorOtgovori": ["Нагоре.", "Надолу.", "Наляво."], "veren": 0}, {"id": 5, "vid": "izbor", "tekst": "Кое е вярното записване на две трансформации наведнъж?", "izgovor": "Кое е вярното записване на две трансформации наведнъж?", "obyasnenie": "Функциите се пишат една след друга с интервал.", "izgovorObyasnenie": "Функциите се пишат една след друга с интервал.", "otgovori": ["transform: scale(2) rotate(15deg);", "transform: scale(2), transform: rotate(15deg);", "transform: scale(2) + rotate(15deg);"], "izgovorOtgovori": ["трансформ скейл две ротейт петнадесет градуса", "два пъти трансформ", "трансформ скейл плюс ротейт"], "veren": 0}, {"id": 6, "vid": "vpishi", "tekst": "Кое свойство прави промяната при посочване плавна? Напишете само името.", "izgovor": "Кое свойство прави промяната при посочване плавна? Напишете само името.", "obyasnenie": "transition.", "izgovorObyasnenie": "transition.", "verni": ["transition"]}, {"id": 7, "vid": "vpishi", "tekst": "Коя дума в animation означава безкрайно повторение?", "izgovor": "Коя дума в animation означава безкрайно повторение?", "obyasnenie": "infinite.", "izgovorObyasnenie": "infinite.", "verni": ["infinite"]}, {"id": 8, "vid": "izbor", "tekst": "Кой псевдоклас важи, докато бутонът на мишката е натиснат върху елемента?", "izgovor": "Кой псевдоклас важи, докато бутонът на мишката е натиснат върху елемента?", "obyasnenie": ":active е при натискане, :hover при посочване. :click не съществува.", "izgovorObyasnenie": ":active е при натискане, :hover при посочване. :click не съществува.", "otgovori": [":active", ":hover", ":click"], "izgovorOtgovori": ["актив", "ховър", "клик"], "veren": 0}, {"id": 9, "vid": "izbor", "tekst": "Трансформиран елемент бута ли съседите си?", "izgovor": "Трансформиран елемент бута ли съседите си?", "obyasnenie": "Трансформацията само променя вида. Мястото в страницата остава същото.", "izgovorObyasnenie": "Трансформацията само променя вида. Мястото в страницата остава същото.", "otgovori": ["Не, те остават на мястото си.", "Да, винаги.", "Само при rotate."], "izgovorOtgovori": ["Не, те остават на мястото си.", "Да, винаги.", "Само при rotate."], "veren": 0}, {"id": 10, "vid": "kod", "tekst": "Завъртете кутията на 20 градуса по часовниковата стрелка.", "izgovor": "Завъртете кутията на 20 градуса по часовниковата стрелка.", "obyasnenie": ".k { transform: rotate(20deg); }", "izgovorObyasnenie": ".k { transform: rotate(20deg); }", "nachalen": "<style>\n.k { width: 80px; height: 80px; margin: 30px; background-color: teal; }\n<\/style>\n<div class=\"k\"><\/div>"}, {"id": 11, "vid": "kod", "tekst": "При посочване с мишката бутонът да става 1.2 пъти по-голям, плавно за 0.4 секунди.", "izgovor": "При посочване с мишката бутонът да става 1.2 пъти по-голям, плавно за 0.4 секунди.", "obyasnenie": ".b { transition: transform 0.4s; } .b:hover { transform: scale(1.2); }", "izgovorObyasnenie": ".b { transition: transform 0.4s; } .b:hover { transform: scale(1.2); }", "nachalen": "<style>\n.b { padding: 10px 20px; }\n<\/style>\n<button class=\"b\">Купи<\/button>"}, {"id": 12, "vid": "kod", "tekst": "Направете анимация migane, която сменя прозрачността от 1 на 0, и я пуснете безкрайно на кутията за 1 секунда.", "izgovor": "Направете анимация migane, която сменя прозрачността от 1 на 0, и я пуснете безкрайно на кутията за 1 секунда.", "obyasnenie": "@keyframes migane { from { opacity: 1; } to { opacity: 0; } } и .k { animation: migane 1s infinite; }", "izgovorObyasnenie": "@keyframes migane { from { opacity: 1; } to { opacity: 0; } } и .k { animation: migane 1s infinite; }", "nachalen": "<style>\n.k { width: 60px; height: 60px; background-color: orange; }\n<\/style>\n<div class=\"k\"><\/div>"}];
+  vaprosi[9].proverka = function (d, kod, w, P) {
+var t = P.stil(d.querySelector(".k"), "transform"); var m = t.match(/matrix\(([^)]+)\)/); if (!m) return "Кутията не е трансформирана."; var a = m[1].split(",").map(parseFloat); var ugal = Math.round(Math.atan2(a[1], a[0]) * 180 / Math.PI); if (ugal !== 20) return "Кутията е завъртяна на " + ugal + " градуса."; return true;
+};
+  vaprosi[10].proverka = function (d, kod, w, P) {
+var b = d.querySelector(".b"); if (P.stil(b, "transition-duration").split(",")[0].trim() !== "0.4s") return "Добавете transition: transform 0.4s на .b."; if (!/\.b:hover\s*\{[^}]*transform\s*:\s*scale\(\s*1\.2\s*\)/.test(P.bezKomentari(kod))) return "Добавете .b:hover { transform: scale(1.2); }."; return true;
+};
+  vaprosi[11].proverka = function (d, kod, w, P) {
+var k = d.querySelector(".k"); if (!/@keyframes\s+migane/.test(kod)) return "Не виждам @keyframes migane."; if (!/opacity\s*:\s*0\b/.test(kod)) return "В стъпките сложете opacity: 0."; if (P.stil(k, "animation-name") !== "migane") return "Кутията няма animation migane."; if (P.stil(k, "animation-duration") !== "1s") return "Времето трябва да е 1s."; if (P.stil(k, "animation-iteration-count") !== "infinite") return "Добавете infinite."; return true;
+};
+  Uchebnik.trenirovka({ kutiya: "trenirovka", poRed: 5, vaprosi: vaprosi });
+});
+</script>
+</body>
+</html>
