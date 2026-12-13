@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Падащ сняг само със CSS</title>
+  <link rel="stylesheet" href="../obshto/ucheben.css">
+</head>
+<body>
+
+<header class="glaven">
+  <a href="../index.html">← Всички уроци</a>
+  <p class="etiket">Модул 6. CSS ефекти и анимация · Урок 19</p>
+  <h1>Падащ сняг само със CSS</h1>
+  <p class="podzaglavie">Ще направите празнична картичка, в която вали сняг. Без JavaScript и без видео: само една прозрачна картинка, която се повтаря, и анимация на <code data-izgovor="бекграунд позишън">background-position</code>. Ще разберете и защо понякога през снега минава черта и как да я махнете.</p>
+  <p class="podzaglavie">Време: около 40 минути.</p>
+</header>
+
+<main>
+  <section class="karta" id="govoresht">
+    <span class="etiket">1. Видеообяснение</span>
+    <h2>Сняг върху картичката</h2>
+    <video class="video-urok" controls preload="metadata" src="../video/19-snyag-s-css.mp4"></video>
+    <p>Видеото има глас и субтитри. Под него е същото обяснение, но интерактивно: можете да спрете и да промените кода сами.</p>
+    <p>Натиснете Пусни. Кодът ще се пише сам, а гласът ще обяснява. Можете да спрете по всяко време, да промените кода и да видите какво става.</p>
+    <div class="plejar" id="plejar">
+    <div class="redaktor" id="r-govoresht" data-bez-pamet>
+      <div>
+        <div class="eticheta">Код</div>
+        <textarea spellcheck="false" aria-label="Код">&lt;style&gt;
+body {
+  margin: 0;
+  color: #e53935;
+  font-family: &quot;Monotype Corsiva&quot;, cursive;
+}
+header {
+  min-height: 100vh;
+  background: url(snimki/zima.svg) no-repeat center;
+  background-size: cover;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+.tekst {
+  text-align: center;
+  font-size: 24px;
+}
+&lt;/style&gt;
+&lt;header&gt;
+  &lt;div class=&quot;snyag&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;snyag2&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;tekst&quot;&gt;
+    &lt;h1&gt;Весела Коледа&lt;/h1&gt;
+    &lt;p&gt;и честита Нова година!&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/header&gt;</textarea>
+      </div>
+      <div>
+        <div class="eticheta">Резултат</div>
+        <iframe title="Резултат"></iframe>
+      </div>
+    </div>
+      <div class="subtitri" aria-live="polite"></div>
+      <div class="upravlenie">
+        <button type="button" class="nazad vtori" aria-label="Предишна сцена">⏮ Назад</button>
+        <button type="button" class="pusni">▶ Пусни</button>
+        <button type="button" class="napred vtori" aria-label="Следваща сцена">Напред ⏭</button>
+        <label>Скорост на гласа
+          <select class="izbor-skorost">
+            <option value="0.8">бавно</option>
+            <option value="0.95">нормално</option>
+            <option value="1.1">бързо</option>
+          </select>
+        </label>
+        <span class="nomer-scena"></span>
+      </div>
+      <div class="lenta-kutiya"><div class="lenta"></div></div>
+    </div>
+    <p>Гласът работи най-добре в Microsoft Edge, където има български глас. В другите браузъри урокът върви със субтитри.</p>
+  </section>
+  <section class="karta" id="obyasnenie">
+    <span class="etiket">2. Обяснение</span>
+    <div class="cheti">
+      <button type="button" class="vtori" data-cheti="obyasnenie">▶ Чети на глас</button>
+      <button type="button" class="vtori" data-spri>■ Спри</button>
+      <span class="suvet-glas"></span>
+    </div>
+    <h2>Сняг с фонова анимация</h2>
+    <h3>Идеята</h3>
+    <p>Снежинките не са отделни елементи. Те са нарисувани в една прозрачна картинка <code data-izgovor="пе ен же">PNG</code>. Тази картинка е фон на слой, който покрива цялата картичка. Фонът се повтаря като плочки на под. Анимираме само мястото на фона, <code data-izgovor="бекграунд позишън">background-position</code>, и всички снежинки се движат заедно.</p>
+    <h3>Слоевете</h3>
+    <p>Картичката е <code data-izgovor="хедър">header</code> с <code data-izgovor="позишън релатив">position: relative</code>. Вътре има два празни <code data-izgovor="див">div</code>-а за снега и един за текста. Слоевете за снега са с <code data-izgovor="позишън абсолют">position: absolute</code>, горе вляво, със сто процента широчина и височина. Така покриват точно картичката.</p>
+    <pre class="primer"><code>.snyag, .snyag2 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url(snimki/snyag.png);
+}</code></pre>
+    <p>Позиционираните елементи се рисуват върху непозиционираните. Затова текстът също получава <code data-izgovor="позишън релатив">position: relative</code>. Той е последен в HTML и излиза най-отгоре.</p>
+    <h3>Размерът на плочката</h3>
+    <p><code data-izgovor="бекграунд сайз седемдесет ем">background-size: 70em</code> казва колко широка да е една плочка. Височината се изчислява сама, според пропорциите на картинката. Ако картинката е квадратна, плочката е седемдесет на седемдесет ем. Мярката <code data-izgovor="ем">em</code> зависи от размера на шрифта: при обикновения шрифт от шестнадесет пиксела седемдесет ем са хиляда сто и двадесет пиксела.</p>
+    <h3>Анимацията</h3>
+    <pre class="primer"><code>@keyframes snyagvalezh {
+  100% { background-position: 70em 70em; }
+}
+.snyag {
+  background-size: 70em;
+  animation: snyagvalezh 30s linear infinite;
+}</code></pre>
+    <p>В <code data-izgovor="ет кийфреймс">@keyframes</code> има само края. Началото браузърът взема от самия елемент: фонът стои на нула нула. Първото число на <code data-izgovor="бекграунд позишън">background-position</code> е по хоризонталата, плюс е надясно. Второто е по вертикалата, плюс е надолу. Затова снегът пада надолу и леко надясно.</p>
+    <p><code data-izgovor="линиър">linear</code> е важно. Без него анимацията е <code data-izgovor="ийз">ease</code>: забавя се в началото и в края. Тогава снегът ще спира за миг на всеки тридесет секунди.</p>
+    <h3>Защо минава черта</h3>
+    <p>Има две причини и двете идват от картинката.</p>
+    <p>Първата: картинката не е безшевна. Ако горе снежинките са отрязани, а долу има празна ивица, мястото, където две плочки се срещат, се вижда като линия. Тя пада заедно със снега. Безшевна картинка е тази, при която дясният край продължава в левия, а долният в горния.</p>
+    <p>Втората: фонът не се мести с цели плочки. Ако картинката е осемстотин на четиристотин и двадесет пиксела, при седемдесет ем широчина плочката е висока около тридесет и седем ем. Седемдесет ем надолу са малко по-малко от две плочки. В края на анимацията картината не е същата като в началото и снегът подскача. Решението: квадратна картинка или преместване, кратно на височината на плочката.</p>
+    <pre class="primer"><code>/* Плочка 70em x 70em: местим с цяла плочка */
+100% { background-position: 70em 70em; }
+
+/* Плочка 50em x 50em: също с цяла плочка, наляво */
+100% { background-position: -50em 50em; }</code></pre>
+    <h3>Дълбочина</h3>
+    <p>Два слоя с различен размер на плочката, различна посока и прозрачност правят дълбочина. По-малките и по-бледите снежинки изглеждат по-далеч. Можете да добавите и трети слой.</p>
+    <h3>Съвет към дизайнера</h3>
+    <p>Сложете <code data-izgovor="оувърфлоу хидън">overflow: hidden</code> на картичката, за да не излиза нищо извън нея. Анимацията на фон е лека за браузъра, но не прекалявайте: снегът трябва да украсява, а текстът да остане лесен за четене.</p>
+  </section>
+  <section class="karta" id="primer">
+    <span class="etiket">3. Пример на живо</span>
+    <h2>Опитайте сами</h2>
+    <p>Това е готовата картичка. Опитайте: сменете тридесет секунди на десет и снегът ще вали по-бързо. Сменете <code data-izgovor="седемдесет ем, седемдесет ем">70em 70em</code> на <code data-izgovor="минус седемдесет ем, седемдесет ем">-70em 70em</code> и вятърът ще духа наляво. Сменете <code data-izgovor="сняг точка пе ен же">snyag.png</code> на <code data-izgovor="сняг шев точка пе ен же">snyag-shev.png</code> и потърсете чертата.</p>
+    <div class="redaktor" id="r-primer">
+      <div>
+        <div class="eticheta">Код</div>
+        <textarea spellcheck="false" aria-label="Код">&lt;style&gt;
+body {
+  margin: 0;
+  color: #e53935;
+  font-family: &quot;Monotype Corsiva&quot;, cursive;
+}
+header {
+  min-height: 100vh;
+  background: url(snimki/zima.svg) no-repeat center;
+  background-size: cover;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+.tekst {
+  text-align: center;
+  font-size: 24px;
+  position: relative;
+}
+.snyag, .snyag2 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url(snimki/snyag.png);
+}
+.snyag {
+  background-size: 70em;
+  animation: snyagvalezh 30s linear infinite;
+}
+.snyag2 {
+  background-size: 50em;
+  animation: snyagvalezh2 30s linear infinite;
+  opacity: 0.5;
+}
+@keyframes snyagvalezh {
+  100% { background-position: 70em 70em; }
+}
+@keyframes snyagvalezh2 {
+  100% { background-position: -50em 50em; }
+}
+&lt;/style&gt;
+&lt;header&gt;
+  &lt;div class=&quot;snyag&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;snyag2&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;tekst&quot;&gt;
+    &lt;h1&gt;Весела Коледа&lt;/h1&gt;
+    &lt;p&gt;и честита Нова година!&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/header&gt;</textarea>
+      </div>
+      <div>
+        <div class="eticheta">Резултат</div>
+        <iframe title="Резултат"></iframe>
+      </div>
+    </div>
+    <div class="butoni"><button type="button" class="vtori" data-nulirai="r-primer">Върни началния код</button></div>
+  </section>
+  <section class="karta" id="predizvikatelstvo">
+    <span class="etiket">4. Предизвикателство</span>
+    <div class="cheti">
+      <button type="button" class="vtori" data-cheti="predizvikatelstvo">▶ Чети задачата</button>
+      <button type="button" class="vtori" data-spri>■ Спри</button>
+      <span class="suvet-glas"></span>
+    </div>
+    <h2>Вали сняг</h2>
+    <p>Имате картичка със зимен фон и два празни слоя за сняг. Накарайте снега да вали без черта и без скок. Изпълнявайте стъпките една по една. След всяка стъпка натиснете Провери.</p>
+    <ol class="stapki" id="stapki">
+      <li>Двата слоя <code data-izgovor="точка сняг">.snyag</code> и <code data-izgovor="точка сняг две">.snyag2</code> да покриват цялата картичка: абсолютно позиционирани, горе вляво, сто процента широки и високи. За фон им дайте картинката <code data-izgovor="снимки наклонена черта сняг точка пе ен же">snimki/snyag.png</code>.
+        <p class="podskazka">Подсказка: <code data-izgovor="точка сняг, точка сняг две: позишън абсолют, топ нула, лефт нула, широчина и височина сто процента, бекграунд имидж урл снимки сняг пе ен же">.snyag, .snyag2 { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url(snimki/snyag.png); }</code></p></li>
+      <li>Плочката на <code data-izgovor="точка сняг">.snyag</code> да е четиридесет ем.
+        <p class="podskazka">Подсказка: в <code data-izgovor="точка сняг">.snyag</code>: <code data-izgovor="бекграунд сайз четиридесет ем">background-size: 40em;</code></p></li>
+      <li>Направете анимация <code data-izgovor="валеж">valezh</code>, която накрая мести фона с една цяла плочка: четиридесет ем надясно и четиридесет ем надолу. Пуснете я на <code data-izgovor="точка сняг">.snyag</code> за двадесет секунди, с еднаква скорост и безкрайно.
+        <p class="podskazka">Подсказка: <code data-izgovor="ет кийфреймс валеж, сто процента, бекграунд позишън четиридесет ем, четиридесет ем">@keyframes valezh { 100% { background-position: 40em 40em; } }</code> и в <code data-izgovor="точка сняг">.snyag</code>: <code data-izgovor="анимейшън валеж двадесет секунди линиър инфинит">animation: valezh 20s linear infinite;</code></p></li>
+      <li>Вторият слой е по-далечен: плочка двадесет и пет ем, прозрачност нула цяло и пет и анимация <code data-izgovor="валеж две">valezh2</code>, която мести фона с една плочка надолу, двадесет и пет ем, за четиридесет секунди, с еднаква скорост и безкрайно.
+        <p class="podskazka">Подсказка: в <code data-izgovor="точка сняг две">.snyag2</code>: <code data-izgovor="бекграунд сайз двадесет и пет ем, опасити нула цяло и пет, анимейшън валеж две четиридесет секунди линиър инфинит">background-size: 25em; opacity: 0.5; animation: valezh2 40s linear infinite;</code> и <code data-izgovor="ет кийфреймс валеж две, бекграунд позишън нула, двадесет и пет ем">@keyframes valezh2 { 100% { background-position: 0 25em; } }</code></p></li>
+      <li>Сега снегът покрива текста. Изкарайте <code data-izgovor="точка текст">.tekst</code> отгоре.
+        <p class="podskazka">Подсказка: в <code data-izgovor="точка текст">.tekst</code>: <code data-izgovor="позишън релатив">position: relative;</code></p></li>
+    </ol>
+    <div class="redaktor" id="r-zadacha">
+      <div>
+        <div class="eticheta">Вашият код</div>
+        <textarea spellcheck="false" aria-label="Вашият код">&lt;style&gt;
+body {
+  margin: 0;
+  color: #e53935;
+  font-family: &quot;Monotype Corsiva&quot;, cursive;
+}
+header {
+  min-height: 100vh;
+  background: url(snimki/zima.svg) no-repeat center;
+  background-size: cover;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+.tekst {
+  text-align: center;
+  font-size: 24px;
+}
+&lt;/style&gt;
+&lt;header&gt;
+  &lt;div class=&quot;snyag&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;snyag2&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;tekst&quot;&gt;
+    &lt;h1&gt;Весела Коледа&lt;/h1&gt;
+    &lt;p&gt;и честита Нова година!&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/header&gt;</textarea>
+      </div>
+      <div>
+        <div class="eticheta">Резултат</div>
+        <iframe title="Резултат"></iframe>
+      </div>
+    </div>
+    <div class="butoni">
+      <button type="button" id="proveri">Провери</button>
+      <button type="button" class="vtori" id="podskazka">Покажи подсказка</button>
+      <button type="button" class="vtori" id="otnachalo">Започни отначало</button>
+    </div>
+    <p class="saobshtenie" id="saobshtenie" role="status" aria-live="polite"></p>
+  </section>
+  <section class="karta" id="test">
+    <span class="etiket">5. Проверка на знанията</span>
+    <div class="cheti">
+      <button type="button" class="vtori" data-cheti="test">▶ Чети въпросите</button>
+      <button type="button" class="vtori" data-spri>■ Спри</button>
+      <span class="suvet-glas"></span>
+    </div>
+    <h2>Бързи въпроси</h2>
+    <div class="vapros" data-veren="a" data-obyasnenie="Снежинките са в една повтаряща се картинка. Местим само фона.">
+      <fieldset>
+        <legend>1. Какво точно се анимира, за да вали снегът?</legend>
+        <label><input type="radio" name="v1" value="a"> <code data-izgovor="бекграунд позишън">background-position</code> на слоя със снежинките.</label>
+        <label><input type="radio" name="v1" value="b"> <code data-izgovor="топ">top</code> на всяка снежинка поотделно.</label>
+        <label><input type="radio" name="v1" value="c"> <code data-izgovor="опасити">opacity</code> на картичката.</label>
+      </fieldset>
+      <p class="obratna"></p>
+    </div>
+    <div class="vapros" data-veren="a" data-obyasnenie="Фонът трябва да се мести с цели плочки. Тогава краят изглежда като началото.">
+      <fieldset>
+        <legend>2. Плочката на снега е <code data-izgovor="шестдесет ем">60em</code> на <code data-izgovor="шестдесет ем">60em</code>. Кой край на анимацията дава гладко повторение?</legend>
+        <label><input type="radio" name="v2" value="a"> <code data-izgovor="бекграунд позишън шестдесет ем, шестдесет ем">background-position: 60em 60em</code></label>
+        <label><input type="radio" name="v2" value="b"> <code data-izgovor="бекграунд позишън петдесет ем, петдесет ем">background-position: 50em 50em</code></label>
+        <label><input type="radio" name="v2" value="c"> <code data-izgovor="бекграунд позишън сто процента, сто процента">background-position: 100% 100%</code></label>
+      </fieldset>
+      <p class="obratna"></p>
+    </div>
+    <div class="vapros" data-veren="a" data-obyasnenie="Черта се вижда там, където две плочки се срещат. Безшевната картинка няма такова място.">
+      <fieldset>
+        <legend>3. През снега минава хоризонтална черта, която пада заедно с него. Каква е причината?</legend>
+        <label><input type="radio" name="v3" value="a"> Картинката не е безшевна: горният и долният ѝ край не си пасват.</label>
+        <label><input type="radio" name="v3" value="b"> Липсва <code data-izgovor="инфинит">infinite</code>.</label>
+        <label><input type="radio" name="v3" value="c"> Текстът няма <code data-izgovor="позишън релатив">position: relative</code>.</label>
+      </fieldset>
+      <p class="obratna"></p>
+    </div>
+    <div class="vapros" data-veren="a" data-obyasnenie="Без linear анимацията е ease: бавно в началото и в края.">
+      <fieldset>
+        <legend>4. Защо в анимацията на снега пишем <code data-izgovor="линиър">linear</code>?</legend>
+        <label><input type="radio" name="v4" value="a"> За да е скоростта еднаква и снегът да не спира за миг при повторението.</label>
+        <label><input type="radio" name="v4" value="b"> За да се движи само по права линия.</label>
+        <label><input type="radio" name="v4" value="c"> За да се повтаря безкрайно.</label>
+      </fieldset>
+      <p class="obratna"></p>
+    </div>
+    <div class="vapros" data-veren="a" data-obyasnenie="Позиционираните елементи се рисуват върху непозиционираните.">
+      <fieldset>
+        <legend>5. Слоевете сняг са с <code data-izgovor="позишън абсолют">position: absolute</code>. Какво трябва да има текстът, за да е над тях?</legend>
+        <label><input type="radio" name="v5" value="a"> <code data-izgovor="позишън релатив">position: relative</code></label>
+        <label><input type="radio" name="v5" value="b"> <code data-izgovor="опасити нула цяло и пет">opacity: 0.5</code></label>
+        <label><input type="radio" name="v5" value="c"> <code data-izgovor="бекграунд сайз ковър">background-size: cover</code></label>
+      </fieldset>
+      <p class="obratna"></p>
+    </div>
+    <div class="butoni"><button type="button" class="proveri-testa">Провери отговорите</button></div>
+    <p class="rezultat" role="status" aria-live="polite"></p>
+  </section>
+  <section class="karta" id="sledvashto">
+    <span class="etiket">6. Самостоятелна подготовка</span>
+    <h2>Упражнявайте се, докато стане лесно</h2>
+    <p><a href="../efekti/snyag-gotov-primer.html">Готов пример: картичка с падащ сняг (отворете и вижте кода)</a></p>
+    <p><a href="../trenirovki/06-efekti.html">Тренировка: CSS ефекти и анимация</a></p>
+    <p>Текст на урока за приложение за четене на глас: <a href="../tekst-za-chetene/efekti-19-snyag-s-css.txt">efekti-19-snyag-s-css.txt</a>.</p>
+  </section>
+
+</main>
+
+<footer class="glaven">
+  <p>Интерактивни уроци по уеб дизайн за 12 клас. Подходът е вдъхновен от безплатния курс по HTML и CSS на Кан академия. Текстовете, примерите и задачите са оригинални.</p>
+</footer>
+<script src="../obshto/ucheben.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  Uchebnik.govoreshtUrok({ kutiya: "plejar", redaktor: "r-govoresht", nachalen: "<style>\nbody {\n  margin: 0;\n  color: #e53935;\n  font-family: \"Monotype Corsiva\", cursive;\n}\nheader {\n  min-height: 100vh;\n  background: url(snimki/zima.svg) no-repeat center;\n  background-size: cover;\n  position: relative;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  overflow: hidden;\n}\n.tekst {\n  text-align: center;\n  font-size: 24px;\n}\n<\/style>\n<header>\n  <div class=\"snyag\"><\/div>\n  <div class=\"snyag2\"><\/div>\n  <div class=\"tekst\">\n    <h1>Весела Коледа<\/h1>\n    <p>и честита Нова година!<\/p>\n  <\/div>\n<\/header>", sceni: [{"govor": "Ще направим картичка, в която вали сняг. Започваме с готовото: заглавие header с картинка за фон и текст в средата. Фонът е с background-size: cover, затова покрива цялата площ.", "izgovor": "Ще направим картичка, в която вали сняг. Започваме с готовото: заглавие хедър с картинка за фон и текст в средата. Фонът е с бекграунд сайз ковър, затова покрива цялата площ.", "kod": "<style>\nbody {\n  margin: 0;\n  color: #e53935;\n  font-family: \"Monotype Corsiva\", cursive;\n}\nheader {\n  min-height: 100vh;\n  background: url(snimki/zima.svg) no-repeat center;\n  background-size: cover;\n  position: relative;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  overflow: hidden;\n}\n.tekst {\n  text-align: center;\n  font-size: 24px;\n}\n<\/style>\n<header>\n  <div class=\"snyag\"><\/div>\n  <div class=\"snyag2\"><\/div>\n  <div class=\"tekst\">\n    <h1>Весела Коледа<\/h1>\n    <p>и честита Нова година!<\/p>\n  <\/div>\n<\/header>", "glas": "../video/glas/urok-19-scena-01.mp3"}, {"govor": "Снегът е отделен слой: празен div с клас snyag. С position: absolute и широчина и височина сто процента той покрива целия header. За фон му даваме прозрачна картинка с бели точки. Тя се повтаря като плочки, защото по подразбиране фонът е repeat.", "izgovor": "Снегът е отделен слой: празен див с клас сняг. С позишън абсолют и широчина и височина сто процента той покрива целия хедър. За фон му даваме прозрачна картинка с бели точки. Тя се повтаря като плочки, защото по подразбиране фонът е рипийт.", "kod": "<style>\nbody {\n  margin: 0;\n  color: #e53935;\n  font-family: \"Monotype Corsiva\", cursive;\n}\nheader {\n  min-height: 100vh;\n  background: url(snimki/zima.svg) no-repeat center;\n  background-size: cover;\n  position: relative;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  overflow: hidden;\n}\n.tekst {\n  text-align: center;\n  font-size: 24px;\n}\n.snyag, .snyag2 {\n  position: absolute;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: 100%;\n  background: url(snimki/snyag.png);\n}\n<\/style>\n<header>\n  <div class=\"snyag\"><\/div>\n  <div class=\"snyag2\"><\/div>\n  <div class=\"tekst\">\n    <h1>Весела Коледа<\/h1>\n    <p>и честита Нова година!<\/p>\n  <\/div>\n<\/header>", "glas": "../video/glas/urok-19-scena-02.mp3"}, {"govor": "Със background-size: 70em определяме колко голяма е една плочка. Тук тя е седемдесет ем широка. Картинката е квадратна, затова плочката е седемдесет ем и висока.", "izgovor": "Със бекграунд сайз седемдесет ем определяме колко голяма е една плочка. Тук тя е седемдесет ем широка. Картинката е квадратна, затова плочката е седемдесет ем и висока.", "kod": "<style>\nbody {\n  margin: 0;\n  color: #e53935;\n  font-family: \"Monotype Corsiva\", cursive;\n}\nheader {\n  min-height: 100vh;\n  background: url(snimki/zima.svg) no-repeat center;\n  background-size: cover;\n  position: relative;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  overflow: hidden;\n}\n.tekst {\n  text-align: center;\n  font-size: 24px;\n}\n.snyag, .snyag2 {\n  position: absolute;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: 100%;\n  background: url(snimki/snyag.png);\n}\n.snyag {\n  background-size: 70em;\n}\n<\/style>\n<header>\n  <div class=\"snyag\"><\/div>\n  <div class=\"snyag2\"><\/div>\n  <div class=\"tekst\">\n    <h1>Весела Коледа<\/h1>\n    <p>и честита Нова година!<\/p>\n  <\/div>\n<\/header>", "glas": "../video/glas/urok-19-scena-03.mp3"}, {"govor": "Сега снегът тръгва. С @keyframes казваме къде да стигне фонът накрая: седемдесет ем надясно и седемдесет ем надолу. Началото е нула нула. Пускаме анимацията за тридесет секунди, безкрайно, с linear. linear значи с еднаква скорост, без забавяне в началото и в края.", "izgovor": "Сега снегът тръгва. С ет кийфреймс казваме къде да стигне фонът накрая: седемдесет ем надясно и седемдесет ем надолу. Началото е нула нула. Пускаме анимацията за тридесет секунди, безкрайно, с линиър. линиър значи с еднаква скорост, без забавяне в началото и в края.", "kod": "<style>\nbody {\n  margin: 0;\n  color: #e53935;\n  font-family: \"Monotype Corsiva\", cursive;\n}\nheader {\n  min-height: 100vh;\n  background: url(snimki/zima.svg) no-repeat center;\n  background-size: cover;\n  position: relative;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  overflow: hidden;\n}\n.tekst {\n  text-align: center;\n  font-size: 24px;\n}\n.snyag, .snyag2 {\n  position: absolute;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: 100%;\n  background: url(snimki/snyag.png);\n}\n.snyag {\n  background-size: 70em;\n  animation: snyagvalezh 30s linear infinite;\n}\n@keyframes snyagvalezh {\n  100% { background-position: 70em 70em; }\n}\n<\/style>\n<header>\n  <div class=\"snyag\"><\/div>\n  <div class=\"snyag2\"><\/div>\n  <div class=\"tekst\">\n    <h1>Весела Коледа<\/h1>\n    <p>и честита Нова година!<\/p>\n  <\/div>\n<\/header>", "glas": "../video/glas/urok-19-scena-04.mp3"}, {"govor": "Защо точно седемдесет ем? Защото плочката е седемдесет ем. За тридесет секунди фонът се мести с точно една плочка и картината става същата като в началото. Когато анимацията започне отново, окото не вижда скок.", "izgovor": "Защо точно седемдесет ем? Защото плочката е седемдесет ем. За тридесет секунди фонът се мести с точно една плочка и картината става същата като в началото. Когато анимацията започне отново, окото не вижда скок.", "kod": "<style>\nbody {\n  margin: 0;\n  color: #e53935;\n  font-family: \"Monotype Corsiva\", cursive;\n}\nheader {\n  min-height: 100vh;\n  background: url(snimki/zima.svg) no-repeat center;\n  background-size: cover;\n  position: relative;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  overflow: hidden;\n}\n.tekst {\n  text-align: center;\n  font-size: 24px;\n}\n.snyag, .snyag2 {\n  position: absolute;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: 100%;\n  background: url(snimki/snyag.png);\n}\n.snyag {\n  background-size: 70em;\n  animation: snyagvalezh 30s linear infinite;\n}\n@keyframes snyagvalezh {\n  100% { background-position: 70em 70em; }\n}\n<\/style>\n<header>\n  <div class=\"snyag\"><\/div>\n  <div class=\"snyag2\"><\/div>\n  <div class=\"tekst\">\n    <h1>Весела Коледа<\/h1>\n    <p>и честита Нова година!<\/p>\n  <\/div>\n<\/header>", "glas": "../video/glas/urok-19-scena-05.mp3"}, {"govor": "Добавяме втори слой, snyag2. Плочката е по-малка, петдесет ем, а прозрачността е половин, с opacity: 0.5. Тези снежинки изглеждат по-далечни. Вторият слой се мести с една своя плочка, петдесет ем, но наляво, като от вятър.", "izgovor": "Добавяме втори слой, сняг две. Плочката е по-малка, петдесет ем, а прозрачността е половин, с опасити нула цяло и пет. Тези снежинки изглеждат по-далечни. Вторият слой се мести с една своя плочка, петдесет ем, но наляво, като от вятър.", "kod": "<style>\nbody {\n  margin: 0;\n  color: #e53935;\n  font-family: \"Monotype Corsiva\", cursive;\n}\nheader {\n  min-height: 100vh;\n  background: url(snimki/zima.svg) no-repeat center;\n  background-size: cover;\n  position: relative;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  overflow: hidden;\n}\n.tekst {\n  text-align: center;\n  font-size: 24px;\n}\n.snyag, .snyag2 {\n  position: absolute;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: 100%;\n  background: url(snimki/snyag.png);\n}\n.snyag {\n  background-size: 70em;\n  animation: snyagvalezh 30s linear infinite;\n}\n.snyag2 {\n  background-size: 50em;\n  animation: snyagvalezh2 30s linear infinite;\n  opacity: 0.5;\n}\n@keyframes snyagvalezh {\n  100% { background-position: 70em 70em; }\n}\n@keyframes snyagvalezh2 {\n  100% { background-position: -50em 50em; }\n}\n<\/style>\n<header>\n  <div class=\"snyag\"><\/div>\n  <div class=\"snyag2\"><\/div>\n  <div class=\"tekst\">\n    <h1>Весела Коледа<\/h1>\n    <p>и честита Нова година!<\/p>\n  <\/div>\n<\/header>", "glas": "../video/glas/urok-19-scena-06.mp3"}, {"govor": "Забележете: снегът е върху текста, защото слоевете са позиционирани, а текстът не е. Даваме на .tekst position: relative и той излиза отгоре.", "izgovor": "Забележете: снегът е върху текста, защото слоевете са позиционирани, а текстът не е. Даваме на точка текст позишън релатив и той излиза отгоре.", "kod": "<style>\nbody {\n  margin: 0;\n  color: #e53935;\n  font-family: \"Monotype Corsiva\", cursive;\n}\nheader {\n  min-height: 100vh;\n  background: url(snimki/zima.svg) no-repeat center;\n  background-size: cover;\n  position: relative;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  overflow: hidden;\n}\n.tekst {\n  text-align: center;\n  font-size: 24px;\n  position: relative;\n}\n.snyag, .snyag2 {\n  position: absolute;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: 100%;\n  background: url(snimki/snyag.png);\n}\n.snyag {\n  background-size: 70em;\n  animation: snyagvalezh 30s linear infinite;\n}\n.snyag2 {\n  background-size: 50em;\n  animation: snyagvalezh2 30s linear infinite;\n  opacity: 0.5;\n}\n@keyframes snyagvalezh {\n  100% { background-position: 70em 70em; }\n}\n@keyframes snyagvalezh2 {\n  100% { background-position: -50em 50em; }\n}\n<\/style>\n<header>\n  <div class=\"snyag\"><\/div>\n  <div class=\"snyag2\"><\/div>\n  <div class=\"tekst\">\n    <h1>Весела Коледа<\/h1>\n    <p>и честита Нова година!<\/p>\n  <\/div>\n<\/header>", "glas": "../video/glas/urok-19-scena-07.mp3"}, {"govor": "И накрая: защо понякога през снега минава черта. Сменям картинката с друга, която не е безшевна. Горе снежинките са отрязани, а отдолу има празна ивица. Където една плочка опира в следващата, се вижда линия, и тя пада заедно със снега. Освен това тази картинка не е квадратна, и седемдесет ем надолу не е цяла плочка. Затова на всеки тридесет секунди снегът подскача.", "izgovor": "И накрая: защо понякога през снега минава черта. Сменям картинката с друга, която не е безшевна. Горе снежинките са отрязани, а отдолу има празна ивица. Където една плочка опира в следващата, се вижда линия, и тя пада заедно със снега. Освен това тази картинка не е квадратна, и седемдесет ем надолу не е цяла плочка. Затова на всеки тридесет секунди снегът подскача.", "kod": "<style>\nbody {\n  margin: 0;\n  color: #e53935;\n  font-family: \"Monotype Corsiva\", cursive;\n}\nheader {\n  min-height: 100vh;\n  background: url(snimki/zima.svg) no-repeat center;\n  background-size: cover;\n  position: relative;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  overflow: hidden;\n}\n.tekst {\n  text-align: center;\n  font-size: 24px;\n  position: relative;\n}\n.snyag, .snyag2 {\n  position: absolute;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: 100%;\n  background: url(snimki/snyag-shev.png);\n}\n.snyag {\n  background-size: 70em;\n  animation: snyagvalezh 30s linear infinite;\n}\n.snyag2 {\n  background-size: 50em;\n  animation: snyagvalezh2 30s linear infinite;\n  opacity: 0.5;\n}\n@keyframes snyagvalezh {\n  100% { background-position: 70em 70em; }\n}\n@keyframes snyagvalezh2 {\n  100% { background-position: -50em 50em; }\n}\n<\/style>\n<header>\n  <div class=\"snyag\"><\/div>\n  <div class=\"snyag2\"><\/div>\n  <div class=\"tekst\">\n    <h1>Весела Коледа<\/h1>\n    <p>и честита Нова година!<\/p>\n  <\/div>\n<\/header>", "glas": "../video/glas/urok-19-scena-08.mp3"}, {"govor": "Правилото е просто. Картинката трябва да е безшевна: дясният ѝ край продължава в левия, а долният в горния. И фонът трябва да се мести с цели плочки. Връщаме безшевната картинка и снегът вали гладко.", "izgovor": "Правилото е просто. Картинката трябва да е безшевна: дясният ѝ край продължава в левия, а долният в горния. И фонът трябва да се мести с цели плочки. Връщаме безшевната картинка и снегът вали гладко.", "kod": "<style>\nbody {\n  margin: 0;\n  color: #e53935;\n  font-family: \"Monotype Corsiva\", cursive;\n}\nheader {\n  min-height: 100vh;\n  background: url(snimki/zima.svg) no-repeat center;\n  background-size: cover;\n  position: relative;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  overflow: hidden;\n}\n.tekst {\n  text-align: center;\n  font-size: 24px;\n  position: relative;\n}\n.snyag, .snyag2 {\n  position: absolute;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: 100%;\n  background: url(snimki/snyag.png);\n}\n.snyag {\n  background-size: 70em;\n  animation: snyagvalezh 30s linear infinite;\n}\n.snyag2 {\n  background-size: 50em;\n  animation: snyagvalezh2 30s linear infinite;\n  opacity: 0.5;\n}\n@keyframes snyagvalezh {\n  100% { background-position: 70em 70em; }\n}\n@keyframes snyagvalezh2 {\n  100% { background-position: -50em 50em; }\n}\n<\/style>\n<header>\n  <div class=\"snyag\"><\/div>\n  <div class=\"snyag2\"><\/div>\n  <div class=\"tekst\">\n    <h1>Весела Коледа<\/h1>\n    <p>и честита Нова година!<\/p>\n  <\/div>\n<\/header>", "glas": "../video/glas/urok-19-scena-09.mp3"}] });
+  Uchebnik.predizvikatelstvo({
+    redaktor: "r-zadacha", spisak: "stapki", proveri: "proveri", podskazka: "podskazka",
+    otnachalo: "otnachalo", saobshtenie: "saobshtenie", kraj: "Вали сняг! Гледайте поне двадесет секунди: не трябва да има черта, нито скок.",
+    proverki: [
+function (d, kod, w, P) {
+var h = d.querySelector("header"); var ok = true, msg = true; [".snyag", ".snyag2"].forEach(function (s) { if (msg !== true) return; var e = d.querySelector(s); if (P.stil(e, "position") !== "absolute") { msg = "Слоят " + s + " трябва да има position: absolute."; return; } if (Math.abs(e.offsetWidth - h.clientWidth) > 2 || Math.abs(e.offsetHeight - h.clientHeight) > 2) { msg = "Слоят " + s + " трябва да е 100% широк и висок и да започва от top: 0; left: 0."; return; } if (e.offsetTop !== 0 || e.offsetLeft !== 0) { msg = "Сложете top: 0 и left: 0 на " + s + "."; return; } if (!/snyag\.png/.test(P.stil(e, "background-image"))) { msg = "Фонът на " + s + " трябва да е url(snimki/snyag.png)."; return; } }); return msg;
+},
+function (d, kod, w, P) {
+var e = d.querySelector(".snyag"); var fs = P.px(P.stil(e, "font-size")); var bs = P.stil(e, "background-size"); if (Math.abs(P.px(bs) - 40 * fs) > 1) return "background-size на .snyag е " + bs + ". Трябва да е 40em."; return true;
+},
+function (d, kod, w, P) {
+var bk = P.bezKomentari(kod); var m = bk.match(/@keyframes\s+valezh\s*\{([\s\S]*?\})\s*\}/); if (!m) return "Не виждам @keyframes valezh."; if (!/background-position\s*:\s*40em\s+40em/.test(m[1])) return "В края на valezh фонът трябва да е на 40em 40em: точно една плочка."; var e = d.querySelector(".snyag"); if (P.stil(e, "animation-name") !== "valezh") return ".snyag няма animation с име valezh."; if (P.stil(e, "animation-duration") !== "20s") return "Анимацията трябва да трае 20s."; if (P.stil(e, "animation-timing-function") !== "linear") return "Добавете linear, за да е скоростта еднаква."; if (P.stil(e, "animation-iteration-count") !== "infinite") return "Добавете infinite."; return true;
+},
+function (d, kod, w, P) {
+var bk = P.bezKomentari(kod); var e = d.querySelector(".snyag2"); var fs = P.px(P.stil(e, "font-size")); if (Math.abs(P.px(P.stil(e, "background-size")) - 25 * fs) > 1) return "background-size на .snyag2 трябва да е 25em."; if (P.stil(e, "opacity") !== "0.5") return "Дайте на .snyag2 opacity: 0.5."; var m = bk.match(/@keyframes\s+valezh2\s*\{([\s\S]*?\})\s*\}/); if (!m) return "Не виждам @keyframes valezh2."; if (!/background-position\s*:\s*(0|0em|-?25em)\s+25em/.test(m[1])) return "В края на valezh2 фонът трябва да е на 0 25em: една плочка надолу."; if (P.stil(e, "animation-name") !== "valezh2") return ".snyag2 няма animation с име valezh2."; if (P.stil(e, "animation-duration") !== "40s") return "Анимацията на .snyag2 трябва да трае 40s."; if (P.stil(e, "animation-timing-function") !== "linear") return "Добавете linear."; if (P.stil(e, "animation-iteration-count") !== "infinite") return "Добавете infinite."; return true;
+},
+function (d, kod, w, P) {
+var t = d.querySelector(".tekst"); if (P.stil(t, "position") !== "relative") return "Дайте на .tekst position: relative."; return true;
+}
+    ]
+  });
+  Uchebnik.proverkaNaZnaniyata("test");
+});
+</script>
+</body>
+</html>
