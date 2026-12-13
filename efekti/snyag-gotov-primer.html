@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Картичка с падащ сняг</title>
+<style>
+/* ============================================================
+   Готов пример: Урок 19 „Падащ сняг само със CSS“
+   Снежинките са в една прозрачна картинка snimki/snyag.png.
+   Тя е КВАДРАТНА и БЕЗШЕВНА (краищата ѝ си пасват),
+   затова местим фона с цели плочки и снегът вали без черта.
+   ============================================================ */
+
+body {
+  margin: 0;
+  color: #e53935;
+  font-family: "Monotype Corsiva", cursive;
+}
+
+/* Картичката: зимен фон, текстът е в средата */
+header {
+  min-height: 100vh;
+  background: url(snimki/zima.svg) no-repeat center;
+  background-size: cover;
+  position: relative;      /* слоевете сняг се подреждат спрямо нея */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Двата слоя сняг покриват цялата картичка */
+.snyag, .snyag2 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url(snimki/snyag.png);   /* повтаря се като плочки */
+}
+
+/* Близкият сняг: големи плочки 70em x 70em */
+.snyag {
+  background-size: 70em;
+  animation: snyagvalezh 30s linear infinite;
+}
+
+/* Далечният сняг: по-малки плочки, по-бледи, вятър наляво */
+.snyag2 {
+  background-size: 50em;
+  animation: snyagvalezh2 30s linear infinite;
+  opacity: 0.5;
+}
+
+/* Текстът е позициониран, за да е над снега */
+.tekst {
+  position: relative;
+  text-align: center;
+  font-size: 40px;
+}
+
+/* Местим фона с ЦЯЛА плочка: краят изглежда като началото */
+@keyframes snyagvalezh {
+  100% { background-position: 70em 70em; }
+}
+
+@keyframes snyagvalezh2 {
+  100% { background-position: -50em 50em; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="snyag"></div>
+  <div class="snyag2"></div>
+  <div class="tekst">
+    <h1>Весела Коледа</h1>
+    <p>и честита Нова година!</p>
+  </div>
+</header>
+
+</body>
+</html>

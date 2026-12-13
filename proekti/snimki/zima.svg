@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="nebe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1633"/>
+      <stop offset="0.6" stop-color="#23406e"/>
+      <stop offset="1" stop-color="#4f6f9c"/>
+    </linearGradient>
+    <radialGradient id="luna" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.55" stop-color="#fffbe6"/>
+      <stop offset="1" stop-color="#fffbe6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#nebe)"/>
+  <circle cx="930" cy="170" r="90" fill="url(#luna)"/>
+  <path d="M0 520 L180 330 L300 450 L460 260 L640 470 L780 360 L960 500 L1100 380 L1200 450 L1200 800 L0 800Z" fill="#334f7a"/>
+  <path d="M460 260 L410 318 L440 310 L470 330 L500 305 L520 320Z M180 330 L140 372 L175 362 L200 378 L222 352Z M780 360 L748 395 L780 388 L812 398Z" fill="#e8eef7"/>
+  <path d="M0 610 Q200 540 420 600 T820 590 T1200 570 L1200 800 L0 800Z" fill="#c9d6e8"/>
+  <path d="M0 690 Q300 630 600 680 T1200 660 L1200 800 L0 800Z" fill="#eef3fa"/>
+  <g fill="#1b3354">
+    <path d="M150 640 l30 -90 l30 90z M160 600 l20 -60 l20 60z"/>
+    <path d="M250 655 l24 -70 l24 70z"/>
+    <path d="M980 630 l34 -100 l34 100z M992 585 l22 -66 l22 66z"/>
+    <path d="M1080 650 l24 -72 l24 72z"/>
+  </g>
+</svg>
